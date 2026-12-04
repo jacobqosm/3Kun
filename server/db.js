@@ -54,9 +54,9 @@ const defaultSettings = {
   entry_fee: '10000',
   prize_amount: '200000',
   max_pool: '500000',
-  card_number: process.env.CARD_NUMBER || '8600 0000 0000 0000',
-  card_holder: process.env.CARD_HOLDER || 'ADMIN IJODKOR',
-  telegram_admin: process.env.TELEGRAM_ADMIN || '@admin_3kun',
+  card_number: process.env.CARD_NUMBER || '5614 6822 1252 0177',
+  card_holder: process.env.CARD_HOLDER || 'Irgashev Qodir',
+  telegram_admin: process.env.TELEGRAM_ADMIN || '@qcdxn',
   contest_active: '1',
   winner_id: '',
 };
@@ -68,6 +68,11 @@ const insertSetting = db.prepare(
 for (const [key, value] of Object.entries(defaultSettings)) {
   insertSetting.run(key, String(value));
 }
+
+// Replace old placeholder defaults if still present in an existing DB
+db.prepare("UPDATE settings SET value = ? WHERE key = 'card_number' AND value = '8600 0000 0000 0000'").run(defaultSettings.card_number);
+db.prepare("UPDATE settings SET value = ? WHERE key = 'card_holder' AND value = 'ADMIN IJODKOR'").run(defaultSettings.card_holder);
+db.prepare("UPDATE settings SET value = ? WHERE key = 'telegram_admin' AND value = '@admin_3kun'").run(defaultSettings.telegram_admin);
 
 export function getSettings() {
   const rows = db.prepare('SELECT key, value FROM settings').all();

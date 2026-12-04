@@ -51,7 +51,7 @@ export default function CreatorView({ contest, onGlobalRefresh }) {
 
   const settings = contest?.settings || {};
   const stats = contest?.stats || {};
-  const tgHandle = (settings.telegram_admin || '@admin_3kun').replace(/^@/, '');
+  const tgHandle = (settings.telegram_admin || '@qcdxn').replace(/^@/, '');
 
   const loadMe = async (activeToken = token) => {
     if (!activeToken) return;

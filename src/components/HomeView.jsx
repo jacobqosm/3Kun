@@ -12,7 +12,6 @@ import {
   Snowflake,
   Sparkles,
   Trophy,
-  Users,
   X,
 } from 'lucide-react';
 import { CATEGORIES, apiFetch, formatSom } from '../api';
@@ -32,9 +31,6 @@ export default function HomeView({ contest, works, onRefresh, onGoParticipate })
   const settings = contest?.settings || {};
   const stats = contest?.stats || {};
   const currentDay = settings.current_day || 1;
-  const maxPool = settings.max_pool || 500000;
-  const collected = stats.collectedAmount || 0;
-  const progressPct = Math.min(100, Math.round((collected / maxPool) * 100));
 
   const filteredWorks =
     selectedCategory === 'Barchasi'
@@ -64,7 +60,7 @@ export default function HomeView({ contest, works, onRefresh, onGoParticipate })
     }
   };
 
-  const tgHandle = (settings.telegram_admin || '@admin_3kun').replace(/^@/, '');
+  const tgHandle = (settings.telegram_admin || '@qcdxn').replace(/^@/, '');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
@@ -188,8 +184,8 @@ export default function HomeView({ contest, works, onRefresh, onGoParticipate })
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: '0.9rem',
-                paddingTop: '10px',
+                fontSize: '0.92rem',
+                paddingTop: '12px',
                 borderTop: '1px solid rgba(148, 213, 255, 0.14)',
               }}
             >
@@ -197,48 +193,15 @@ export default function HomeView({ contest, works, onRefresh, onGoParticipate })
               <strong style={{ color: '#bae6fd' }}>{formatSom(settings.entry_fee || 10000)}</strong>
             </div>
 
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  fontSize: '0.84rem',
-                  marginBottom: '6px',
-                }}
-              >
-                <span style={{ color: 'var(--text-muted)' }}>
-                  <Users size={14} style={{ verticalAlign: 'text-bottom', marginRight: 4 }} />
-                  Qatnashchilar ({stats.approvedCreators || 0} / {stats.maxParticipants || 50})
-                </span>
-                <span style={{ color: '#7dd3fc', fontWeight: 600 }}>
-                  {formatSom(collected)} / {formatSom(maxPool)}
-                </span>
-              </div>
-              <div
-                style={{
-                  height: 10,
-                  borderRadius: 999,
-                  background: 'rgba(4, 16, 33, 0.75)',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(148, 213, 255, 0.15)',
-                }}
-              >
-                <div
-                  style={{
-                    width: `${progressPct}%`,
-                    height: '100%',
-                    background: stats.isPoolFull
-                      ? 'linear-gradient(90deg, #fb7185, #f59e0b)'
-                      : 'linear-gradient(90deg, #38bdf8, #34d399)',
-                    transition: 'width 0.4s ease',
-                  }}
-                />
-              </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 6 }}>
-                {stats.isPoolFull
-                  ? "500 000 so'm limit to'ldi — yangi qatnashchilar qabuli yopildi."
-                  : `Yana ${stats.remainingSlots ?? 50} ta bo'sh o'rin qoldi (maks. 500 000 so'mgacha).`}
-              </div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                fontSize: '0.92rem',
+              }}
+            >
+              <span style={{ color: 'var(--text-muted)' }}>Davomiyligi:</span>
+              <strong style={{ color: '#e0f2fe' }}>3 kun</strong>
             </div>
           </div>
         </div>
@@ -385,8 +348,8 @@ export default function HomeView({ contest, works, onRefresh, onGoParticipate })
               tomonidan tekshirilib tasdiqlanganidan keyingina galereyada ko‘rinadi.
             </li>
             <li>
-              <strong>Limit va yutuq:</strong> Jami 500 000 so‘m yig‘ilguncha (50 ta ishtirokchi)
-              qabul qilinadi. Yutuq — 200 000 so‘m, faqat 1 ta g‘olibga beriladi.
+              <strong>Yutuq va g‘olib:</strong> Bosh yutuq — 200 000 so‘m, faqat 1 ta g‘olibga
+              beriladi.
             </li>
           </ul>
         </div>
